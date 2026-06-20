@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Registration</title>
+  <style>
+    body {
+      background-image: url(Cbvc.jpg);
+    }
+    .container {
+      background-color: white;
+      color: blue;
+      width: 80%;
+      margin: auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-shadow: 2px 2px 12px #aaa;
+      margin-bottom: 20px;
+    }
+    img {
+      max-width: 100px;
+      display: block;
+      margin-top: 5px;
+    }
+    #report {
+      display: none;
+      margin-top: 20px;
+    }
+    .error {
+      color: red;
+      font-size: 14px;
+    }
+    hr {
+      margin: 30px 0;
+      background-color: rgb(124,240,135);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1><i>Registration System For Ethiopian Primary School Students</i></h1>
+    <img src="Bazr.jpg" alt="Ethiopian flag">
+    <h2>Student Information</h2>
+    <form id="registrationForm">
+      <label>Upload Your Photo:</label>
+      <input type="file" id="userPhoto" accept="image/*" onchange="previewImage(event, 'userPreview')" />
+      <img id="userPreview" src="" alt="User Photo" /><br><br>
+
+      <input type="text" id="fName" name="fName" placeholder="Enter First Name" required /><br><br>
+      <input type="text" id="mName" name="mName" placeholder="Enter Middle Name" /><br><br>
+      <input type="text" id="lName" name="lName" placeholder="Enter Last Name" required /><br><br>
+
+      <label>Enter your birth date:</label>
+      <input type="date" id="bDate" name="bDate" required /><br><br>
+      <input type="text" id="address" name="address" placeholder="Enter Your Address" required /><br><br>
+
+      <label>Gender:</label>
+      <input type="radio" id="male" name="gender" value="Male" /> Male
+      <input type="radio" id="female" name="gender" value="Female" /> Female
+      <input type="radio" id="non" name="gender" value="Non-Binary" /> Non-Binary<br><br>
+
+      <input type="tel" id="phone" name="phone" placeholder="Enter Phone Number" required /><br><br>
+      <input type="email" id="email" name="email" placeholder="Enter Your Email" required /><br><br>
+      <input type="password" id="password" name="password" placeholder="Enter Password" required /><br><br>
+      <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required /><br><br>
+      
+      <!-- New input for the grade level report -->
+      <label>Enter Grade Level Report:</label>
+      <input type="text" id="grade" name="grade" placeholder="e.g., Grade 4" required /><br><br>
+      
+      <!-- Updated grade report input and preview with unique ids -->
+      <label>Upload Grade Report Image:</label>
+      <input type="file" id="gradeReportInput" accept="image/*" onchange="previewImage(event, 'gradeReportPreview')" /><br>
+      <img id="gradeReportPreview" src="" alt="Grade Report Image" /><br><br>
+      
+      <input type="number" id="year" name="year" placeholder="Enter Registered Year" required /><br><br>
+
+      <hr />
+
+      <h3>Father's Information</h3>
+      <label>Upload Father's Photo:</label>
+      <input type="file" id="fatherPhoto" accept="image/*" onchange="previewImage(event, 'fatherPreview')" /><br>
+      <img id="fatherPreview" src="" alt="Father's Photo" /><br><br>
+      
+      <input type="text" id="fatherFName" placeholder="Enter First Name" required /><br><br>
+      <input type="text" id="fatherMName" placeholder="Enter Middle Name" /><br><br>
+      <input type="text" id="fatherLName" placeholder="Enter Last Name" required /><br><br>
+      <label>Enter father's birth date:</label>
+      <input type="date" id="fatherBDate" required /><br><br>
+      <input type="text" id="fatherAddress" placeholder="Enter Address" required /><br><br>
+      <input type="tel" id="fatherPhone" placeholder="Enter Phone Number" required /><br><br>
+
+      <hr />
+
+      <h3>Mother's Information</h3>
+      <label>Upload Mother's Photo:</label>
+      <input type="file" id="motherPhoto" accept="image/*" onchange="previewImage(event, 'motherPreview')" /><br>
+      <img id="motherPreview" src="" alt="Mother's Photo" /><br><br>
+
+      <input type="text" id="motherFName" placeholder="Enter First Name" required /><br><br>
+      <input type="text" id="motherMName" placeholder="Enter Middle Name" /><br><br>
+      <input type="text" id="motherLName" placeholder="Enter Last Name" required /><br><br>
+      <label>Enter mother's birth date:</label>
+      <input type="date" id="motherBDate" required /><br><br>
+      <input type="text" id="motherAddress" placeholder="Enter Address" required /><br><br>
+      <input type="tel" id="motherPhone" placeholder="Enter Phone Number" required /><br><br>
+
+      <button type="button" onclick="submitRegistration()">Submit</button>
+      <button type="button" onclick="goToRegisterPage()">Register</button>
+    </form>
+  </div>
+
+  <div id="report" class="container">
+    <h2>Registered User Report</h2>
+    <h3>User Info:</h3>
+    <p><strong>Name:</strong> <span id="reportName"></span></p>
+    <p><strong>Birth Date:</strong> <span id="reportBDate"></span></p>
+    <p><strong>Address:</strong> <span id="reportAddress"></span></p>
+    <p><strong>Gender:</strong> <span id="reportGender"></span></p>
+    <p><strong>Phone:</strong> <span id="reportPhone"></span></p>
+    <p><strong>Email:</strong> <span id="reportEmail"></span></p>
+    <p><strong>User Photo:</strong></p>
+    <img id="reportUserPhoto" src="" alt="User Photo" />
+    <p><strong>Grade Report:</strong></p>
+    <img id="reportGradeReport" src="" alt="Grade Report" />
+    
+    <hr />
+
+    <h3>Father's Info:</h3>
+    <p><strong>Name:</strong> <span id="reportFatherName"></span></p>
+    <p><strong>Birth Date:</strong> <span id="reportFatherBDate"></span></p>
+    <p><strong>Address:</strong> <span id="reportFatherAddress"></span></p>
+    <p><strong>Phone:</strong> <span id="reportFatherPhone"></span></p>
+    <p><strong>Father's Photo:</strong></p>
+    <img id="reportFatherPhoto" src="" alt="Father's Photo" />
+
+    <hr />
+
+    <h3>Mother's Info:</h3>
+    <p><strong>Name:</strong> <span id="reportMotherName"></span></p>
+    <p><strong>Birth Date:</strong> <span id="reportMotherBDate"></span></p>
+    <p><strong>Address:</strong> <span id="reportMotherAddress"></span></p>
+    <p><strong>Phone:</strong> <span id="reportMotherPhone"></span></p>
+    <p><strong>Mother's Photo:</strong></p>
+    <img id="reportMotherPhoto" src="" alt="Mother's Photo" />
+  </div>
+
+  <script>
+    // Preview Image Function
+    function previewImage(event, imageId) {
+      const reader = new FileReader();
+      reader.onload = function () {
+        document.getElementById(imageId).src = reader.result;
+      };
+      reader.readAsDataURL(event.target.files[0]);
+    }
+
+    // Validate required fields and display the report on the same page.
+    function submitRegistration() {
+      const requiredFields = document.querySelectorAll("input[required]");
+      for (let field of requiredFields) {
+        if (field.value.trim() === "") {
+          alert("Please fill all required fields.");
+          return;
+        }
+      }
+
+      // Validate password confirmation
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      // Validate gender selection
+      const gender = document.querySelector('input[name="gender"]:checked');
+      if (!gender) {
+        alert("Please select a gender.");
+        return;
+      }
+
+      // Update User Report Section
+      const fullName = document.getElementById("fName").value + " " +
+                       document.getElementById("mName").value + " " +
+                       document.getElementById("lName").value;
+      document.getElementById("reportName").textContent = fullName;
+      document.getElementById("reportBDate").textContent = document.getElementById("bDate").value;
+      document.getElementById("reportAddress").textContent = document.getElementById("address").value;
+      document.getElementById("reportGender").textContent = gender.value;
+      document.getElementById("reportPhone").textContent = document.getElementById("phone").value;
+      document.getElementById("reportEmail").textContent = document.getElementById("email").value;
+      document.getElementById("reportUserPhoto").src = document.getElementById("userPreview").src;
+      document.getElementById("reportGradeReport").src = document.getElementById("gradeReportPreview").src;
+
+      // Update Father's Report Section
+      document.getElementById("reportFatherName").textContent =
+        document.getElementById("fatherFName").value + " " +
+        document.getElementById("fatherMName").value + " " +
+        document.getElementById("fatherLName").value;
+      document.getElementById("reportFatherBDate").textContent = document.getElementById("fatherBDate").value;
+      document.getElementById("reportFatherAddress").textContent = document.getElementById("fatherAddress").value;
+      document.getElementById("reportFatherPhone").textContent = document.getElementById("fatherPhone").value;
+      document.getElementById("reportFatherPhoto").src = document.getElementById("fatherPreview").src;
+
+      // Update Mother's Report Section
+      document.getElementById("reportMotherName").textContent =
+        document.getElementById("motherFName").value + " " +
+        document.getElementById("motherMName").value + " " +
+        document.getElementById("motherLName").value;
+      document.getElementById("reportMotherBDate").textContent = document.getElementById("motherBDate").value;
+      document.getElementById("reportMotherAddress").textContent = document.getElementById("motherAddress").value;
+      document.getElementById("reportMotherPhone").textContent = document.getElementById("motherPhone").value;
+      document.getElementById("reportMotherPhoto").src = document.getElementById("motherPreview").src;
+
+      // Optionally, store some details in sessionStorage for use in register.html.
+      sessionStorage.setItem("studentName", fullName);
+      sessionStorage.setItem("grade", document.getElementById("grade").value);
+      sessionStorage.setItem("year", document.getElementById("year").value);
+      sessionStorage.setItem("gradeReportSrc", document.getElementById("gradeReportPreview").src);
+
+      // Show the report section
+      document.getElementById("report").style.display = "block";
+    }
+
+    // Validate extra fields (grade & year) and then go to the register page.
+    function goToRegisterPage() {
+      const grade = document.getElementById("grade").value.trim();
+      const year = document.getElementById("year").value.trim();
+      if (grade === "" || year === "") {
+        alert("Please fill in the Grade Level and Registered Year.");
+        return;
+      }
+      // Redirect to register.html
+      window.location.href = "register 2.html";
+    }
+  </script>
+</body>
+</html>

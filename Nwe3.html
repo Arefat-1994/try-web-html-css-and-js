@@ -1,0 +1,162 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+    <style>
+        .container {
+            width: 100%;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 2px 2px 12px #aaa;
+        }
+        img {
+            max-width: 100px;
+            display: block;
+            margin-top: 5px;
+        }
+        #report {
+            display: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>User Registration</h2>
+        <form id="registrationForm">
+            
+            <!-- User Profile Picture -->
+            <label>Upload Your Photo:</label>
+            <input type="file" id="userPhoto" accept="image/*" onchange="previewImage(event, 'userPreview')">
+            <img id="userPreview" src="" alt="User Photo"required="userPhoto">
+            
+            <input type="text" id="userFName" placeholder="Enter First Name" required="userFName"><br>
+            <input type="text" id="userMName" placeholder="Enter Middle Name"><br>
+            <input type="text" id="userLName" placeholder="Enter Last Name" required><br>
+            <input type="date" id="userBDate" required><br>
+            <input type="text" id="userAddress" placeholder="Enter Your Address" required><br>
+
+            <label>Gender:</label>
+            <input type="radio" id="male" name="gender" value="Male"> Male
+            <input type="radio" id="female" name="gender" value="Female"> Female
+            <input type="radio" id="non" name="gender" value="Non-Binary"> Non-Binary<br>
+
+            <input type="tel" id="userPhone" placeholder="Enter Phone Number" required><br>
+            <input type="email" id="userEmail" placeholder="Enter Your Email" required><br>
+            <input type="password" id="password" placeholder="Enter Password" required><br>
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required><br>
+
+            <!-- Father's Profile Picture -->
+            <h3>Father's Information</h3>
+            <label>Upload Father's Photo:</label>
+            <input type="file" id="fatherPhoto" accept="image/*" onchange="previewImage(event, 'fatherPreview')">
+            <img id="fatherPreview" src="" alt="Father's Photo">
+            
+            <input type="text" id="fatherFName" placeholder="Enter First Name" required><br>
+            <input type="text" id="fatherMName" placeholder="Enter Middle Name"><br>
+            <input type="text" id="fatherLName" placeholder="Enter Last Name" required><br>
+            <input type="date" id="fatherBDate" required><br>
+            <input type="text" id="fatherAddress" placeholder="Enter Address" required><br>
+            <input type="tel" id="fatherPhone" placeholder="Enter Phone Number" required><br>
+
+            <!-- Mother's Profile Picture -->
+            <h3>Mother's Information</h3>
+            <label>Upload Mother's Photo:</label>
+            <input type="file" id="motherPhoto" accept="image/*" onchange="previewImage(event, 'motherPreview')">
+            <img id="motherPreview" src="" alt="Mother's Photo">
+            
+            <input type="text" id="motherFName" placeholder="Enter First Name" required><br>
+            <input type="text" id="motherMName" placeholder="Enter Middle Name"><br>
+            <input type="text" id="motherLName" placeholder="Enter Last Name" required><br>
+            <input type="date" id="motherBDate" required><br>
+            <input type="text" id="motherAddress" placeholder="Enter Address" required><br>
+            <input type="tel" id="motherPhone" placeholder="Enter Phone Number" required><br>
+
+            <button type="button" onclick="registerUser()">Submit</button>
+        </form>
+    </div>
+
+    <div id="report" class="container">
+        <h2>Registered User Report</h2>
+        
+        <p><strong>Name:</strong> <span id="reportUserName"></span></p>
+        <p><strong>Birth Date:</strong> <span id="reportUserBDate"></span></p>
+        <p><strong>Address:</strong> <span id="reportUserAddress"></span></p>
+        <p><strong>Gender:</strong> <span id="reportUserGender"></span></p>
+        <p><strong>Phone:</strong> <span id="reportUserPhone"></span></p>
+        <p><strong>Email:</strong> <span id="reportUserEmail"></span></p>
+        <p><strong>User Photo:</strong></p>
+        <img id="reportUserPhoto" src="" alt="User Photo">
+        
+        <h3>Father's Info</h3>
+        <p><strong>Name:</strong> <span id="reportFatherName"></span></p>
+        <p><strong>Birth Date:</strong> <span id="reportFatherBDate"></span></p>
+        <p><strong>Address:</strong> <span id="reportFatherAddress"></span></p>
+        <p><strong>Phone:</strong> <span id="reportFatherPhone"></span></p>
+        <p><strong>Father's Photo:</strong></p>
+        <img id="reportFatherPhoto" src="" alt="Father's Photo">
+        
+        <h3>Mother's Info</h3>
+        <p><strong>Name:</strong> <span id="reportMotherName"></span></p>
+        <p><strong>Birth Date:</strong> <span id="reportMotherBDate"></span></p>
+        <p><strong>Address:</strong> <span id="reportMotherAddress"></span></p>
+        <p><strong>Phone:</strong> <span id="reportMotherPhone"></span></p>
+        <p><strong>Mother's Photo:</strong></p>
+        <img id="reportMotherPhoto" src="" alt="Mother's Photo">
+    </div>
+
+    <script>
+    function registerUser() {
+            const fields = document.querySelectorAll("input[required]");
+            for (let field of fields) {
+                if (field.value.trim() === "") {
+                    alert("Please fill all required fields.");
+                    return;
+                }
+            }
+        function previewImage(event, imageId) {
+            const reader = new FileReader();
+            reader.onload = function(){
+                document.getElementById(imageId).src = reader.result;
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    function registerUser() {
+            if (document.getElementById('password').value !== document.getElementById('confirmPassword').value) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            document.getElementById('reportUserName').textContent = `${userFName.value} ${userMName.value} ${userLName.value}`;
+            document.getElementById('reportUserBDate').textContent = userBDate.value;
+            document.getElementById('reportUserAddress').textContent = userAddress.value;
+            document.getElementById('reportUserPhone').textContent = userPhone.value;
+            document.getElementById('reportUserEmail').textContent = userEmail.value;
+            document.getElementById('reportUserPhoto').src = userPreview.src;
+
+            document.getElementById('reportFatherName').textContent = `${fatherFName.value} ${fatherMName.value} ${fatherLName.value}`;
+            document.getElementById('reportFatherBDate').textContent = fatherBDate.value;
+            document.getElementById('reportFatherAddress').textContent = fatherAddress.value;
+            document.getElementById('reportFatherPhone').textContent = fatherPhone.value;
+            document.getElementById('reportFatherPhoto').src = fatherPreview.src;
+
+            document.getElementById('reportMotherName').textContent = `${motherFName.value} ${motherMName.value} ${motherLName.value}`;
+            document.getElementById('reportMotherBDate').textContent = motherBDate.value;
+            document.getElementById('reportMotherAddress').textContent = motherAddress.value;
+            document.getElementById('reportMotherPhone').textContent = motherPhone.value;
+            document.getElementById('reportMotherPhoto').src = motherPreview.src;
+
+            document.getElementById('report').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
+

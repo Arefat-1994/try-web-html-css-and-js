@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+    Hello, World!
+  </h1>
+  <div class="container">
+        <h2>User Registration</h2>
+        <form id="registrationForm">
+            
+
+            <!-- User Profile Picture -->
+            <label>Upload Your Photo:</label>
+            <input type="file" id="userPhoto" accept="image/*" onchange="previewImage(event, 'userPreview')">
+            <img id="userPreview" src="" alt="User Photo">
+         <input type="text" id="fName" name="fName" placeholder="Enter First Name" required><br>
+      <input type="text" id="mName" name="mName" placeholder="Enter Middle Name"><br>
+      <input type="text" id="lName" name="lName" placeholder="Enter Last Name" required><br>
+      <input type="date" id="bDate" name="bDate" placeholder="Enter Your Birth Date" required><br>
+      <input type="text" id="address" name="address" placeholder="Enter Your Address" required><br>
+      <label>Gender:</label>
+      <input type="radio" id="male" name="gender" value="male"> Male
+      <input type="radio" id="female" name="gender" value="female"> Female
+      <input type="radio" id="non" name="gender" value="non"> Non<br>
+      <input type="tel" id="phone" name="phone" placeholder="Enter Phone Number" required><br>
+      <input type="email" id="email" name="email" placeholder="Enter Your Email" required><br>
+      <input type="password" id="password" name="password" placeholder="Enter Password" required><br>
+      <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required><br>
+ 
+
+            <!-- Father's Profile Picture -->
+            <label>Upload Father's Photo:</label>
+            <input type="file" id="fatherPhoto" accept="image/*" onchange="previewImage(event, 'fatherPreview')">
+            <img id="fatherPreview" src="" alt="Father's Photo">
+
+            <!-- Mother's Profile Picture -->
+            <label>Upload Mother's Photo:</label>
+            <input type="file" id="motherPhoto" accept="image/*" onchange="previewImage(event, 'motherPreview')">
+            <img id="motherPreview" src="" alt="Mother's Photo">
+
+            <button type="button" onclick="registerUser()">Register</button>
+        </form>
+    </div>
+
+    <div id="report" class="container">
+        <h2>Registered User Report</h2>
+        <p><strong>User Photo:</strong></p>
+        <img id="reportUserPhoto" src="" alt="User Photo">
+        <p><strong>Father's Photo:</strong></p>
+        <img id="reportFatherPhoto" src="" alt="Father's Photo">
+        <p><strong>Mother's Photo:</strong></p>
+        <img id="reportMotherPhoto" src="" alt="Mother's Photo">
+    </div>
+
+    <script>
+        function previewImage(event, imageId) {
+            const reader = new FileReader();
+            reader.onload = function(){
+                document.getElementById(imageId).src = reader.result;
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        function registerUser() {
+            document.getElementById('reportUserPhoto').src = document.getElementById('userPreview').src;
+            document.getElementById('reportFatherPhoto').src = document.getElementById('fatherPreview').src;
+            document.getElementById('reportMotherPhoto').src = document.getElementById('motherPreview').src;
+            document.getElementById('report').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>

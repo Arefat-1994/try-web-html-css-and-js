@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next Grade Registration</title>
+  <style>
+    body {
+      background-color: #f0f8ff;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      background-color: #fff;
+      margin: 50px auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      width: 80%;
+      box-shadow: 2px 2px 12px #aaa;
+      color: #333;
+    }
+    h2, h3 {
+      color: #0056b3;
+    }
+    img {
+      max-width: 150px;
+      display: block;
+      margin: 10px 0;
+    }
+    .detail {
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Next Grade Registration Details</h2>
+    <div class="detail">
+      <p><strong>Student Name:</strong> <span id="studentName"></span></p>
+      <p><strong>Department:</strong> <span id="department"></span></p>
+      <p><strong>Registration ID:</strong> <span id="registrationId"></span></p>
+    </div>
+    <div class="detail">
+      <p><strong>Previous Grade Level:</strong> <span id="prevGrade"></span></p>
+      <p><strong>Next Grade Level:</strong> <span id="nextGrade"></span></p>
+      <p><strong>Registered Year:</strong> <span id="year"></span></p>
+    </div>
+    <div class="detail">
+      <p><strong>Grade Report:</strong></p>
+      <img id="gradeReport" src="" alt="Grade Report">
+    </div>
+  </div>
+
+  <script>
+    // Retrieve stored values from sessionStorage.
+    const studentName = sessionStorage.getItem("studentName") || "Unknown Student";
+    const gradeStr = sessionStorage.getItem("grade") || "0";
+    const registeredYear = sessionStorage.getItem("year") || "Unknown Year";
+    const gradeReportSrc = sessionStorage.getItem("gradeReportSrc") || "";
+    
+    // Assuming the department is fixed for primary school.
+    const department = "Primary School";
+    
+    // Calculate next grade level. We assume the entered grade is in a format like "Grade 4" or a number.
+    let currentGradeNumber;
+    // Try to extract a number if the string contains one.
+    const gradeMatch = gradeStr.match(/\d+/);
+    if (gradeMatch) {
+      currentGradeNumber = parseInt(gradeMatch[0]);
+    } else {
+      currentGradeNumber = 0;
+    }
+    const nextGradeNumber = currentGradeNumber + 1;
+    
+    // Generate a registration ID based on a simulated registration order.
+    // For demonstration, we can use a timestamp and the next grade number.
+    const registrationId = "REG" + Date.now().toString().slice(-5) + nextGradeNumber;
+    
+    // Update the page with the retrieved details.
+    document.getElementById("stud
+  entName").textContent = studentName;
+    document.getElementById("department").textContent = department;
+    document.getElementById("registrationId").textContent = registrationId;
+    document.getElementById("prevGrade").textContent = gradeStr;
+    document.getElementById("nextGrade").textContent = "Grade " + nextGradeNumber;
+    document.getElementById("year").textContent = registeredYear;
+    if (gradeReportSrc) {
+      document.getElementById("gradeReport").src = gradeReportSrc;
+    } else {
+      document.getElementById("gradeReport").alt = "No grade report provided.";
+    }
+  </script>
+</body>
+</html>

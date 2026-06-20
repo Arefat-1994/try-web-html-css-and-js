@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Registration Report</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+    }
+    .report {
+      border: 1px solid #ccc;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    .report img {
+      max-width: 150px;
+      display: block;
+      margin: 10px auto;
+      border-radius: 10px;
+    }
+    .success {
+      color: green;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="report">
+    <h1>Registration Report</h1>
+    <img id="reportImage" src="" alt="Profile Picture">
+    <p><strong>Name:</strong> <span id="reportName"></span></p>
+    <p><strong>Birth Date:</strong> <span id="reportBDate"></span></p>
+    <p><strong>Address:</strong> <span id="reportAddress"></span></p>
+    <p><strong>Gender:</strong> <span id="reportGender"></span></p>
+    <p><strong>Phone:</strong> <span id="reportPhone"></span></p>
+    <p><strong>Email:</strong> <span id="reportEmail"></span></p>
+    <p><strong>Club:</strong> <span id="reportClub"></span></p>
+
+    <div class="success">
+      <p>Registration Successful!</p>
+      <p>You have successfully chosen the <span id="successClub"></span>.</p>
+    </div>
+  </div>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem('user'));
+
+    if (user) {
+      document.getElementById('reportImage').src = user.photo;
+      document.getElementById('reportName').innerText = `${user.fName} ${user.mName} ${user.lName}`;
+      document.getElementById('reportBDate').innerText = user.bDate;
+      document.getElementById('reportAddress').innerText = user.address;
+      document.getElementById('reportGender').innerText = user.gender;
+      document.getElementById('reportPhone').innerText = user.phone;
+      document.getElementById('reportEmail').innerText = user.email;
+      document.getElementById('reportClub').innerText = user.club;
+      document.getElementById('successClub').innerText = user.club;
+    } else {
+      document.querySelector('.report').innerHTML = '<p>No registration data found.</p>';
+    }
+  </script>
+</body>
+</html>

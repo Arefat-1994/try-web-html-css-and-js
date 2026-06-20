@@ -1,0 +1,45 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register Page</title>
+  <style>
+  body{
+    background-image:url(Cbvc.jpg);
+    color:white;
+  }
+    .container {
+      width: 80%;
+      margin: auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-shadow: 2px 2px 12px #aaa;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Registered Subject and Year Information</h2>
+    <p><strong>Registered Subject:</strong> <span id="regSubject"></span></p>
+    <p><strong>Registered Year:</strong> <span id="regYear"></span></p>
+    <button type="button" onclick="goBack()">Go Back</button>
+  </div>
+
+  <script>
+    // Retrieve subject and year from session storage and display them
+    document.getElementById("regSubject").textContent = sessionStorage.getItem("subject") || "N/A";
+    document.getElementById("regYear").textContent = sessionStorage.getItem("year") || "N/A";
+
+    function goBack() {
+      window.history.back();
+    }
+  </script>
+</body>
+</html>
+
+

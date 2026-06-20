@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Registration</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-image: url(One.jpg);
+      background-size: cover;
+      height: 100vh;
+      font-family: sans-serif;
+      color: blue;
+    }
+
+    img {
+      max-width: 150px;
+      display: block;
+      margin: 10px auto;
+      border-radius: 10px;
+    }
+
+    .box {
+      height: auto;
+      width: 300px;
+      background-color: black;
+      position: absolute;
+      color: green;
+      transform: translate(-50%, -50%);
+      left: 50%;
+      top: 50%;
+      padding: 20px;
+      color: blue;
+    }
+
+    h1 {
+      margin: 0;
+      padding: 0 0 10px;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    .box input {
+      width: 100%;
+      margin: 10px 0;
+      border-radius: 4px;
+      padding: 5px;
+    }
+
+    .box input[type="submit"] {
+      border: none;
+      color: #fff;
+      background-color: tomato;
+      outline: none;
+      height: 30px;
+      font-size: 14px;
+      border-radius: 5px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .box input[type="submit"]:hover {
+      background-color: yellow;
+    }
+
+    .box a {
+      text-decoration: none;
+      font-size: 12px;
+      line-height: 15px;
+      color: darkgray;
+    }
+
+    .box a:hover {
+      color: blue;
+    }
+
+    .link {
+      background-color: blue;
+      text-decoration: none;
+      text-align: center;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Register form</h1>
+  <div class="box">
+    <form id="registrationForm">
+      <label>Upload Photo:</label>
+      <input type="file" id="upload" accept="image/*" onchange="previewImage(event)">
+      <img id="preview" src="" alt="Profile Picture">
+
+      <h1>Register here</h1>
+      <input type="text" id="fName" name="fName" placeholder="Enter First Name" required><br>
+      <input type="text" id="mName" name="mName" placeholder="Enter Middle Name"><br>
+      <input type="text" id="lName" name="lName" placeholder="Enter Last Name" required><br>
+      <input type="date" id="bDate" name="bDate" placeholder="Enter Your Birth Date" required><br>
+      <input type="text" id="address" name="address" placeholder="Enter Your Address" required><br>
+      <label>Gender:</label>
+      <input type="radio" id="male" name="gender" value="male"> Male
+      <input type="radio" id="female" name="gender" value="female"> Female
+      <input type="radio" id="non" name="gender" value="non"> Non<br>
+      <input type="tel" id="phone" name="phone" placeholder="Enter Phone Number" required><br>
+      <input type="email" id="email" name="email" placeholder="Enter Your Email" required><br>
+      <input type="password" id="password" name="password" placeholder="Enter Password" required><br>
+      <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required><br>
+
+      <fieldset>
+        <legend>Student's choice for club to join</legend>
+        <select name="club" id="club" required>
+          <option value="English">English Club</option>
+          <option value="Art" selected>Art Club</option>
+          <option value="Disability">Disability Club</option>
+          <option value="Anti-Corruption">Anti-Corruption Club</option>
+          <option value="Leadership">Leadership Club</option>
+          <option value="Peace">Peace Club</option>
+          <option value="Police">Student Police</option>
+          <option value="Charity">Charity Club</option>
+          <option value="Female">Female Club</option>
+          <option value="Info">Information Club</option>
+        </select>
+      </fieldset>
+
+      <input type="submit" value="Register">
+    </form>
+  </div>
+
+  <script>
+    function previewImage(event) {
+      const reader = new FileReader();
+      reader.onload = function() {
+        document.getElementById('preview').src = reader.result;
+      }
+      reader.readAsDataURL(event.target.files[0]);
+    }
+
+    document.getElementById('registrationForm').onsubmit = function(event) {
+      event.preventDefault();
+
+      const user = {
+        fName: document.getElementById('fName').value,
+        mName: document.getElementById('mName').value,
+        lName: document.getElementById('lName').value,
+        bDate: document.getElementById('bDate').value,
+        address: document.getElementById('address').value,
+        gender: document.querySelector('input[name="gender"]:checked').value,
+        phone: document.getElementById('phone').value,
+        email: document.getElementById('email').value,
+        club: document.getElementById('club').value,
+        photo: document.getElementById('preview').src
+      };
+
+      localStorage.setItem('user', JSON.stringify(user));
+      window.location.href = 'report.html';
+    };
+  </script>
+</body>
+</html>

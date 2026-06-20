@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+    <style>
+        .container {
+            width: 70%;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 2px 2px 12px #aaa;
+        }
+        img {
+            max-width: 100px;
+            display: block;
+            margin-top: 5px;
+        }
+        #report {
+            display: none;
+            margin-top: 20px;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>User Registration</h2>
+        <form id="registrationForm">
+            
+            <!-- User Profile Picture -->
+            <label>Upload Your Photo:</label>
+            <input type="file" id="userPhoto" accept="image/*" onchange="previewImage(event, 'userPreview')">
+            <img id="userPreview" src="" alt="User Photo">
+            
+            <input type="text" id="fName" name="fName" placeholder="Enter First Name" required><br>
+            <input type="text" id="mName" name="mName" placeholder="Enter Middle Name"><br>
+            <input type="text" id="lName" name="lName" placeholder="Enter Last Name" required><br>
+            <input type="date" id="bDate" name="bDate" required><br>
+            <input type="text" id="address" name="address" placeholder="Enter Your Address" required><br>
+
+            <label>Gender:</label>
+            <input type="radio" id="male" name="gender" value="Male"> Male
+            <input type="radio" id="female" name="gender" value="Female"> Female
+            <input type="radio" id="non" name="gender" value="Non-Binary"> Non-Binary<br>
+
+            <input type="tel" id="phone" name="phone" placeholder="Enter Phone Number" required><br>
+            <input type="email" id="email" name="email" placeholder="Enter Your Email" required><br>
+            <input type="password" id="password" name="password" placeholder="Enter Password" required><br>
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required><br>
+
+            <hr>
+
+            <!-- Father's Profile Picture -->
+            <h3>Father's Information</h3>
+            <label>Upload Father's Photo:</label>
+            <input type="file" id="fatherPhoto" accept="image/*" onchange="previewImage(event, 'fatherPreview')">
+            <img id="fatherPreview" src="" alt="Father's Photo">
+            
+            <input type="text" id="fatherFName" placeholder="Enter First Name" required><br>
+            <input type="text" id="fatherMName" placeholder="Enter Middle Name"><br>
+            <input type="text" id="fatherLName" placeholder="Enter Last Name" required><br>
+            <input type="date" id="fatherBDate" required><br>
+            <input type="text" id="fatherAddress" placeholder="Enter Address" required><br>
+            <input type="tel" id="fatherPhone" placeholder="Enter Phone Number" required><br>
+
+            <hr>
+
+            <!-- Mother's Profile Picture -->
+            <h3>Mother's Information</h3>
+            <label>Upload Mother's Photo:</label>
+            <input type="file" id="motherPhoto" accept="image/*" onchange="previewImage(event, 'motherPreview')">
+            <img id="motherPreview" src="" alt="Mother's Photo">
+
+            <input type="text" id="motherFName" placeholder="Enter First Name" required><br>
+            <input type="text" id="motherMName" placeholder="Enter Middle Name"><br>
+            <input type="text" id="motherLName" placeholder="Enter Last Name" required><br>
+            <input type="date" id="motherBDate" required><br>
+            <input type="text" id="motherAddress" placeholder="Enter Address" required><br>
+            <input type="tel" id="motherPhone" placeholder="Enter Phone Number" required><br>
+
+            <button type="button" onclick="registerUser()">Submit</button>
+        </form>
+    </div>
+
+    <div id="report" class="container">
+        <h2>Registered User Report</h2>
+
+        <p><strong>Name:</strong> <span id="reportName"></span></p>
+        <p><strong>Birth Date:</strong> <span id="reportBDate"></span></p>
+        <p><strong>Address:</strong> <span id="reportAddress"></span></p>
+        <p><strong>Gender:</strong> <span id="reportGender"></span></p>
+        <p><strong>Phone:</strong> <span id="reportPhone"></span></p>
+        <p><strong>Email:</strong> <span id="reportEmail"></span></p>
+        <p><strong>User Photo:</strong></p>
+        <img id="reportUserPhoto" src="" alt="User Photo">
+
+        <hr>
+
+        <h3>Father's Info:</h3>
+        <p><strong>Name:</strong> <span id="reportFatherName"></span></p>
+        <p><strong>Birth Date:</strong> <span id="reportFatherBDate"></span></p>
+        <p><strong>Address:</strong> <span id="reportFatherAddress"></span></p>
+        <p><strong>Phone:</strong> <span id="reportFatherPhone"></span></p>
+        <p><strong>Father's Photo:</strong></p>
+        <img id="reportFatherPhoto" src="" alt="Father's Photo">
+
+        <hr>
+
+        <h3>Mother's Info:</h3>
+        <p><strong>Name:</strong> <span id="reportMotherName"></span></p>
+        <p><strong>Birth Date:</strong> <span id="reportMotherBDate"></span></p>
+        <p><strong>Address:</strong> <span id="reportMotherAddress"></span></p>
+        <p><strong>Phone:</strong> <span id="reportMotherPhone"></span></p>
+        <p><strong>Mother's Photo:</strong></p>
+        <img id="reportMotherPhoto" src="" alt="Mother's Photo">
+    </div>
+
+    <script>
+        function previewImage(event, imageId) {
+            const reader = new FileReader();
+            reader.onload = function(){
+                document.getElementById(imageId).src = reader.result;
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        function registerUser() {
+            const fields = document.querySelectorAll("input[required]");
+            for (let field of fields) {
+                if (field.value.trim() === "") {
+                    alert("Please fill all required fields.");
+                    return;
+                }
+            }
+
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            const gender = document.querySelector('input[name="gender"]:checked');
+            if (!gender) {
+                alert("Please select a gender.");
+                return;
+            }
+
+            document.getElementById('reportName').textContent = document.getElementById('fName').value;
+            document.getElementById('reportBDate').textContent = document.getElementById('bDate').value;
+            document.getElementById('reportGender').textContent = gender.value;
+            document.getElementById('reportPhone').textContent = document.getElementById('phone').value;
+            document.getElementById('reportUserPhoto').src = document.getElementById('userPreview').src;
+
+            document.getElementById('report').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
+
